@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W.M.Y.S.Pramod - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#0ea5e9',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portfolio-item {
+            display: none;
+        }
+
+        .portfolio-item.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .dark .glass {
+            background: rgba(17, 24, 39, 0.7);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-200 transition-colors duration-300">
+    <header class="fixed w-full top-0 z-50 glass border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold text-primary tracking-tighter">Pramod<span
+                            class="text-secondary">.</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center cursor-pointer">
+                    <a href="#home" class="hover:text-primary transition-colors font-medium">Home</a>
+                    <a href="#about" class="hover:text-primary transition-colors font-medium">About</a>
+                    <a href="#services" class="hover:text-primary transition-colors font-medium">Services</a>
+                    <a href="#portfolio" class="hover:text-primary transition-colors font-medium">Portfolio</a>
+                    <a href="#resume" class="hover:text-primary transition-colors font-medium">Resume</a>
+                    <a href="#contact" class="hover:text-primary transition-colors font-medium">Contact</a>
+                    <button id="theme-toggle"
+                        class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                        <i id="theme-icon" class="fas fa-moon text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="mobile-theme-toggle" class="p-2">
+                        <i id="mobile-theme-icon" class="fas fa-moon"></i>
+                    </button>
+                    <button id="mobile-menu-btn"
+                        class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center shadow-lg">
+                <a href="#home"
+                    class="mobile-link block px-3 py-2 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Home</a>
+                <a href="#about"
+                    class="mobile-link block px-3 py-2 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-gray-800">About</a>
+                <a href="#services"
+                    class="mobile-link block px-3 py-2 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Services</a>
+                <a href="#portfolio"
+                    class="mobile-link block px-3 py-2 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Portfolio</a>
+                <a href="#resume"
+                    class="mobile-link block px-3 py-2 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Resume</a>
+                <a href="#contact"
+                    class="mobile-link block px-3 py-2 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Contact</a>
+            </div>
+        </div>
+    </header>
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <div
+            class="absolute top-20 right-0 -mr-20 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob">
+        </div>
+        <div
+            class="absolute top-40 left-0 -ml-20 w-72 h-72 bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center fade-in">
+            <p class="text-sm md:text-base text-primary font-semibold tracking-wide uppercase mb-3">Hello, I am</p>
+            <h1 class="text-5xl md:text-7xl font-bold font-extrabold mb-4 tracking-tight">W.M.Y.S.<span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Pramod</span></h1>
+            <h2 class="text-2xl md:text-3xl font-medium text-gray-600 dark:text-gray-400 mb-6">Graphic Designer | Web
+                Designer | Video Editor</h2>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#portfolio"
+                    class="px-8 py-3 rounded-full bg-primary text-white font-medium hover:opacity-90 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">View
+                    Projects</a>
+                <a href="#contact"
+                    class="px-8 py-3 rounded-full border-2 border-gray-300 dark:border-gray-700 font-medium hover:border-primary dark:hover:border-primary transition transform hover:-translate-y-1">Contact
+                    Me</a>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center fade-in">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4">About Me</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                        Software Engineering graduate and passionate Graphic Designer with a strong foundation in
+                        front-end development and automobile 2D illustration. Skilled in Adobe Photoshop, Illustrator,
+                        and InDesign, with the ability to create visually compelling designs for branding, marketing,
+                        and digital platforms.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                        Proficient in HTML, CSS, JavaScript, PHP, and MySQL, enabling the development of user-friendly
+                        web applications and e-commerce solutions. Experienced as a Graphic Designer, ICT Technician,
+                        and Automobile Illustrator, with a proven ability to combine creative design thinking with
+                        strong technical expertise.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                        Additionally, experienced in video editing for social media content such as reels and
+                        promotional videos. A motivated and detail oriented professional eager to contribute to
+                        innovative projects that enhance user experience and deliver impactful business results.
+                    </p>
+
+                    <div class="flex space-x-4 mb-8">
+                        <a href="https://github.com" target="_blank"
+                            class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-200 dark:bg-gray-700 hover:bg-primary hover:text-white transition-colors duration-300"><i
+                                class="fab fa-github"></i></a>
+                        <a href="www.linkedin.com/in/yoshuwa-pramod" target="_blank"
+                            class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-200 dark:bg-gray-700 hover:bg-primary hover:text-white transition-colors duration-300"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.behance.net/yoshuwapramod" target="_blank"
+                            class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-200 dark:bg-gray-700 hover:bg-blue-600 hover:text-white transition-colors duration-300"><i
+                                class="fab fa-behance"></i></a>
+                    </div>
+                </div>
+                <div
+                    class="bg-gray-50 dark:bg-gray-900 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800">
+                    <h4 class="text-xl font-semibold mb-6">Technical Skills</h4>
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-sm font-semibold text-primary uppercase tracking-wider block mb-3">Web
+                                Technologies</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-primary transition-colors cursor-default">HTML5</span>
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-primary transition-colors cursor-default">CSS3</span>
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-primary transition-colors cursor-default">Tailwind
+                                    CSS</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span
+                                class="text-sm font-semibold text-primary uppercase tracking-wider block mb-3">Programming
+                                Languages</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-primary transition-colors cursor-default">JavaScript</span>
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-primary transition-colors cursor-default">PHP</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span
+                                class="text-sm font-semibold text-primary uppercase tracking-wider block mb-3">Database</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-primary transition-colors cursor-default">MySQL</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span
+                                class="text-sm font-semibold text-secondary uppercase tracking-wider block mb-3">Design
+                                & UI/UX Tools</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-secondary transition-colors cursor-default">Adobe
+                                    Photoshop</span>
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-secondary transition-colors cursor-default">Adobe
+                                    Illustrator</span>
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-secondary transition-colors cursor-default">Adobe
+                                    InDesign</span>
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-secondary transition-colors cursor-default">Figma</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-sm font-semibold text-secondary uppercase tracking-wider block mb-3">Other
+                                Tools</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-secondary transition-colors cursor-default">MS
+                                    Office</span>
+                                <span
+                                    class="px-4 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm hover:border-secondary transition-colors cursor-default">Video
+                                    Editing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">What I Do</h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-transparent hover:border-primary dark:hover:border-primary group fade-in">
+                    <div
+                        class="w-14 h-14 bg-blue-100 dark:bg-gray-700 rounded-xl flex items-center justify-center text-primary text-2xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Web Design</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Creating responsive, fast, and
+                        modern websites that deliver an exceptional user experience on all devices.</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-transparent hover:border-secondary dark:hover:border-secondary group fade-in">
+                    <div
+                        class="w-14 h-14 bg-sky-100 dark:bg-gray-700 rounded-xl flex items-center justify-center text-secondary text-2xl mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Graphic Design</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Specializing in Social Media
+                        posters, high-end photo editing, and creative illustrations. Expert in Automobile 2D
+                        illustrations and custom Automobile poster designs.</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-transparent hover:border-secondary dark:hover:border-secondary group fade-in">
+                    <div
+                        class="w-14 h-14 bg-sky-100 dark:bg-gray-700 rounded-xl flex items-center justify-center text-secondary text-2xl mb-6 group-hover:bg-secondary group-hover:text-white transition-colors">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Video Editing</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Expertly editing clips for
+                        Social Media Reels, product promotions, and vehicle showcases. Transforming raw footage into
+                        engaging visual content.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="portfolio" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">My Portfolio</h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded"></div>
+            </div>
+            <div class="flex justify-center space-x-4 mb-12 fade-in">
+                <button
+                    class="filter-btn active px-4 py-2 rounded-full border border-primary bg-primary text-white font-medium text-sm transition"
+                    data-filter="all">All Projects</button>
+                <button
+                    class="filter-btn px-4 py-2 rounded-full border border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primary text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary font-medium text-sm transition"
+                    data-filter="web">Web Dev</button>
+                <button
+                    class="filter-btn px-4 py-2 rounded-full border border-gray-300 dark:border-gray-600 hover:border-secondary dark:hover:border-secondary text-gray-600 dark:text-gray-300 hover:text-secondary dark:hover:text-secondary font-medium text-sm transition"
+                    data-filter="design">Design</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="portfolio-item show web fade-in">
+                    <div
+                        class="bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div
+                            class="relative overflow-hidden aspect-video bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                            <img src="https://placehold.co/600x400/2563eb/ffffff?text=Smart+Car+Care" alt="Project"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="#"
+                                    class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">
+                                    <i class="fas fa-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">Web
+                                Development (2025)</span>
+                            <h3 class="text-xl font-semibold mb-2">SmartCarCare System</h3>
+                            <ul class="text-gray-600 dark:text-gray-400 text-sm list-disc pl-4 space-y-1 mb-4">
+                                <li>Web-based vehicle maintenance tracking</li>
+                                <li>Service & revenue license email reminders</li>
+                                <li>AI-based accident repair cost estimation</li>
+                            </ul>
+                            <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-300 font-medium">
+                                <span
+                                    class="bg-blue-100 dark:bg-blue-900 dark:text-blue-100 text-blue-700 px-2 py-1 rounded">HTML/CSS/JS</span>
+                                <span
+                                    class="bg-blue-100 dark:bg-blue-900 dark:text-blue-100 text-blue-700 px-2 py-1 rounded">PHP/MySQL</span>
+                                <span
+                                    class="bg-blue-100 dark:bg-blue-900 dark:text-blue-100 text-blue-700 px-2 py-1 rounded">Python</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item show design fade-in">
+                    <div
+                        class="bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div
+                            class="relative overflow-hidden aspect-video bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                            <img src="https://placehold.co/600x400/0ea5e9/ffffff?text=SLIIT+Website+Redesign"
+                                alt="Project"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="#"
+                                    class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-secondary hover:bg-secondary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">
+                                    <i class="fas fa-image"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2 block">UI/UX
+                                Design (2024)</span>
+                            <h3 class="text-xl font-semibold mb-2">SLIIT CITY UNI Website Redesign</h3>
+                            <ul class="text-gray-600 dark:text-gray-400 text-sm list-disc pl-4 space-y-1 mb-4">
+                                <li>Redesigned website for improved usability and UX</li>
+                                <li>Conducted user research</li>
+                                <li>Created wireframes and prototypes</li>
+                            </ul>
+                            <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-300 font-medium">
+                                <span
+                                    class="bg-sky-100 dark:bg-sky-900 dark:text-sky-100 text-sky-700 px-2 py-1 rounded">Figma</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item show web fade-in">
+                    <div
+                        class="bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div
+                            class="relative overflow-hidden aspect-video bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                            <img src="https://placehold.co/600x400/2563eb/ffffff?text=TOKYO+TECH" alt="Project"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="#"
+                                    class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">
+                                    <i class="fas fa-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">Web
+                                Development (2023)</span>
+                            <h3 class="text-xl font-semibold mb-2">TOKYO TECH E-Commerce</h3>
+                            <ul class="text-gray-600 dark:text-gray-400 text-sm list-disc pl-4 space-y-1 mb-4">
+                                <li>Online platform to purchase automobile accessories</li>
+                                <li>Product search, purchase and reviews features</li>
+                            </ul>
+                            <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-300 font-medium">
+                                <span
+                                    class="bg-blue-100 dark:bg-blue-900 dark:text-blue-100 text-blue-700 px-2 py-1 rounded">HTML/CSS/JS</span>
+                                <span
+                                    class="bg-blue-100 dark:bg-blue-900 dark:text-blue-100 text-blue-700 px-2 py-1 rounded">PHP/MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item show design fade-in">
+                    <div
+                        class="bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div
+                            class="relative overflow-hidden aspect-video bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                            <img src="https://placehold.co/600x400/0ea5e9/ffffff?text=AK+Ristoro+Cuisine" alt="Project"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="#"
+                                    class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-secondary hover:bg-secondary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">
+                                    <i class="fas fa-image"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span
+                                class="text-xs font-semibold text-secondary uppercase tracking-wider mb-2 block">Graphic
+                                Design (2021)</span>
+                            <h3 class="text-xl font-semibold mb-2">AK Ristoro Fusion Cuisine</h3>
+                            <ul class="text-gray-600 dark:text-gray-400 text-sm list-disc pl-4 space-y-1 mb-4">
+                                <li>Designed restaurant branding and logo</li>
+                                <li>Created Menu cards and business cards</li>
+                                <li>Designed social media posts</li>
+                            </ul>
+                            <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-300 font-medium">
+                                <span
+                                    class="bg-sky-100 dark:bg-sky-900 dark:text-sky-100 text-sky-700 px-2 py-1 rounded">Photoshop</span>
+                                <span
+                                    class="bg-sky-100 dark:bg-sky-900 dark:text-sky-100 text-sky-700 px-2 py-1 rounded">Illustrator</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="resume" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Resume</h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded"></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center"><i
+                            class="fas fa-briefcase mr-3 text-primary"></i> Experience</h3>
+                    <div
+                        class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 dark:before:via-gray-700 before:to-transparent">
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-gray-900 bg-primary text-white shadow shrink-0 z-10">
+                                <i class="fas fa-palette text-xs"></i>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 group-hover:border-primary/50 transition-colors">
+                                <span class="font-semibold text-primary text-sm mb-1 block">Jan 2022 – Present</span>
+                                <h4 class="text-lg font-bold">Graphic Designer (Part-time)</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400 block mb-3">Green Valley Travels
+                                    Company</span>
+                                <ul class="text-gray-600 dark:text-gray-400 text-sm list-disc pl-4 space-y-1">
+                                    <li>Designed social media posts, promotional materials, and branding content.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-gray-900 bg-secondary text-white shadow shrink-0 z-10">
+                                <i class="fas fa-server text-xs"></i>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 group-hover:border-secondary/50 transition-colors">
+                                <span class="font-semibold text-secondary text-sm mb-1 block">Jan 2022 – Jul 2022</span>
+                                <h4 class="text-lg font-bold">ICT Technician Trainee</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400 block mb-3">Department of
+                                    Technical Education Training, Colombo 10</span>
+                                <ul class="text-gray-600 dark:text-gray-400 text-sm list-disc pl-4 space-y-1">
+                                    <li>Gained hands-on experience in IT support and technical troubleshooting.</li>
+                                    <li>Assisted in maintaining computer systems and networks.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center"><i
+                            class="fas fa-graduation-cap mr-3 text-primary"></i> Education</h3>
+                    <div
+                        class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 dark:before:via-gray-700 before:to-transparent">
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-gray-900 bg-blue-600 text-white shadow shrink-0 z-10">
+                                <i class="fas fa-graduation-cap text-xs"></i>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 group-hover:border-blue-400 transition-colors">
+                                <span
+                                    class="font-semibold text-gray-700 dark:text-gray-300 text-sm mb-1 block">2025</span>
+                                <h4 class="text-lg font-bold">B.Sc.(Hons) Software Engineering</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400 block mb-1">University of
+                                    Bedfordshire (SLIIT CITY UNI)</span>
+                            </div>
+                        </div>
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-gray-900 bg-sky-500 text-white shadow shrink-0 z-10">
+                                <i class="fas fa-university text-xs"></i>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 group-hover:border-sky-400 transition-colors">
+                                <span
+                                    class="font-semibold text-gray-700 dark:text-gray-300 text-sm mb-1 block">2024</span>
+                                <h4 class="text-lg font-bold">Higher Diploma in Information Technology</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400 block mb-1">SLIIT CITY UNI</span>
+                            </div>
+                        </div>
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-gray-900 bg-gray-600 text-white shadow shrink-0 z-10">
+                                <i class="fas fa-certificate text-xs"></i>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 group-hover:border-gray-400 transition-colors">
+                                <span
+                                    class="font-semibold text-gray-700 dark:text-gray-300 text-sm mb-1 block">2021</span>
+                                <h4 class="text-lg font-bold">NVQ Level 4 – ICT Technician</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400 block mb-1">Technical College,
+                                    Gampaha</span>
+                            </div>
+                        </div>
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-gray-900 bg-gray-600 text-white shadow shrink-0 z-10">
+                                <i class="fas fa-award text-xs"></i>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 group-hover:border-gray-400 transition-colors">
+                                <span
+                                    class="font-semibold text-gray-700 dark:text-gray-300 text-sm mb-1 block">2020</span>
+                                <h4 class="text-lg font-bold">Diploma in Graphic Design (Pearson)</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400 block mb-1">ESOFT Metro Campus
+                                    Gampaha</span>
+                            </div>
+                        </div>
+                        <div
+                            class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-gray-900 bg-gray-600 text-white shadow shrink-0 z-10">
+                                <i class="fas fa-award text-xs"></i>
+                            </div>
+                            <div
+                                class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 group-hover:border-gray-400 transition-colors">
+                                <span
+                                    class="font-semibold text-gray-700 dark:text-gray-300 text-sm mb-1 block">2016</span>
+                                <h4 class="text-lg font-bold">Diploma in Information Technology (Pearson)</h4>
+                                <span class="text-sm text-gray-500 dark:text-gray-400 block mb-1">ESOFT Metro Campus
+                                    Gampaha</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">Have a project in mind? Let’s collaborate.</p>
+            </div>
+            <div
+                class="bg-gray-50 dark:bg-gray-900 rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 dark:border-gray-700 fade-in">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your
+                                Name</label>
+                            <input type="text" id="name" required
+                                class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all dark:text-white"
+                                placeholder="">
+                            <span class="text-red-500 text-xs mt-1 hidden" id="nameError">Name is required</span>
+                        </div>
+                        <div>
+                            <label for="email"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your
+                                Email</label>
+                            <input type="email" id="email" required
+                                class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all dark:text-white"
+                                placeholder="">
+                            <span class="text-red-500 text-xs mt-1 hidden" id="emailError">Valid email is
+                                required</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
+                        <textarea id="message" rows="5" required
+                            class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all dark:text-white resize-none"
+                            placeholder="How can I help you?"></textarea>
+                        <span class="text-red-500 text-xs mt-1 hidden" id="messageError">Message is required</span>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-4 bg-primary hover:opacity-90 text-white font-semibold rounded-lg transition-colors flex justify-center items-center">
+                        <span id="btnText">Send Message</span>
+                        <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                    <div id="formSuccess" class="hidden text-green-500 text-center text-sm mt-3 font-medium">Message
+                        sent successfully!</div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-gray-900 border-t border-gray-800 py-12 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <a href="#" class="text-3xl font-bold text-white tracking-tighter mb-6 inline-block">Pramod<span
+                    class="text-primary">.</span></a>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i
+                        class="fab fa-github text-xl"></i></a>
+                <a href="www.linkedin.com/in/yoshuwa-pramod" class="text-gray-400 hover:text-white transition-colors"><i
+                        class="fab fa-linkedin text-xl"></i></a>
+                <a href="https://www.behance.net/yoshuwapramod"
+                    class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-behance text-xl"></i></a>
+            </div>
+            <p class="text-gray-500 text-sm">
+                &copy; <span id="year"></span> W.M.Y.S.Pramod. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <script>
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const mobileThemeToggleBtn = document.getElementById('mobile-theme-toggle');
+        const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            updateIcons('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+            updateIcons('light');
+        }
+        function updateIcons(theme) {
+            if (theme === 'dark') {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                mobileThemeIcon.classList.replace('fa-moon', 'fa-sun');
+                themeIcon.classList.replace('text-gray-600', 'text-yellow-400');
+                mobileThemeIcon.classList.replace('text-gray-600', 'text-yellow-400');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                mobileThemeIcon.classList.replace('fa-sun', 'fa-moon');
+                themeIcon.classList.replace('text-yellow-400', 'text-gray-600');
+                mobileThemeIcon.classList.replace('text-yellow-400', 'text-gray-600');
+            }
+        }
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                updateIcons('light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                updateIcons('dark');
+            }
+        }
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        mobileThemeToggleBtn.addEventListener('click', toggleTheme);
+
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const appearOnScroll = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('appear');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white', 'hover:border-transparent');
+                    b.classList.add('text-gray-600', 'dark:text-gray-300');
+
+                    if (b.dataset.filter === 'all') { b.classList.add('border-primary'); }
+                    else if (b.dataset.filter === 'web') { b.classList.add('border-gray-300', 'dark:border-gray-600', 'hover:border-primary'); }
+                    else if (b.dataset.filter === 'design') { b.classList.add('border-gray-300', 'dark:border-gray-600', 'hover:border-secondary'); }
+                });
+
+                btn.classList.add('bg-primary', 'text-white');
+                btn.classList.remove('text-gray-600', 'dark:text-gray-300', 'border-gray-300', 'dark:border-gray-600');
+                const filterValue = btn.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    item.classList.remove('show');
+                    if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                        setTimeout(() => {
+                            item.classList.add('show');
+                        }, 50);
+                    }
+                });
+            });
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            let isValid = true;
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+            if (name.value.trim() === '') {
+                document.getElementById('nameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('nameError').classList.add('hidden');
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value.trim())) {
+                document.getElementById('emailError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('emailError').classList.add('hidden');
+            }
+            if (message.value.trim() === '') {
+                document.getElementById('messageError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('messageError').classList.add('hidden');
+            }
+            if (isValid) {
+                const btn = document.querySelector('button[type="submit"]');
+                const btnText = document.getElementById('btnText');
+                const formSuccess = document.getElementById('formSuccess');
+
+                btnText.textContent = 'Sending...';
+                btn.disabled = true;
+                btn.classList.add('opacity-75', 'cursor-not-allowed');
+                setTimeout(() => {
+                    btnText.textContent = 'Send Message';
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    contactForm.reset();
+                    formSuccess.classList.remove('hidden');
+                    setTimeout(() => {
+                        formSuccess.classList.add('hidden');
+                    }, 4000);
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+
+</html>
